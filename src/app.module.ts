@@ -5,6 +5,9 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { UsersModule } from './users/users.module';
 // import { FileModule } from './common/file/file.module';
+import { FileModule } from './common/file/file.module';
+import { FileController } from './file/file.controller';
+
 
 @Module({
   imports: [
@@ -23,9 +26,10 @@ import { UsersModule } from './users/users.module';
       synchronize: false,
     }),
     UsersModule,
+    FileModule,
     // FileModule,
   ],
-  controllers: [AppController],
+  controllers: [AppController, FileController],
   providers: [AppService],
 })
 export class AppModule {}

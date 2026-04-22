@@ -5,6 +5,7 @@ import path from 'node:path';
 @Injectable()
 export class FileService {
   public async readFile(filePath: string, fileName: string): Promise<string> {
+    console.log(`filePath ${filePath}, fileName: ${fileName}`);
     return await fs.readFile(path.join(filePath, fileName), {
       encoding: 'utf-8',
     });
