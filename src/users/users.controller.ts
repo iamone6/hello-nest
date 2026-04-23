@@ -1,15 +1,9 @@
-import {
-  Controller,
-  Get,
-  Post,
-  Body,
-  Patch,
-  Param,
-  Delete,
-} from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { AuthGuard } from '../auth/auth.guard';
+import { User } from './entities/users.entity';
 
 @Controller('users')
 export class UsersController {
@@ -21,8 +15,14 @@ export class UsersController {
   }
 
   @Get()
-  public findAll() {
-    return this.usersService.findAll();
+  public async findAll() {
+    return await this.usersService.findAll();
+  }
+
+  @UseGuards(AuthGuard)
+  @Get('auth')
+  public async findAllWithAuth(): Promise<User[]> {
+    return await this.usersService.findAll();
   }
 
   @Get(':id')

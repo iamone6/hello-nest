@@ -7,6 +7,7 @@ import { UsersModule } from './users/users.module';
 // import { FileModule } from './common/file/file.module';
 import { FileModule } from './common/file/file.module';
 import { FileController } from './file/file.controller';
+import { AuthModule } from './auth/auth.module';
 
 
 @Module({
@@ -27,6 +28,7 @@ import { FileController } from './file/file.controller';
     }),
     UsersModule,
     FileModule,
+    AuthModule,
     // FileModule,
   ],
   controllers: [AppController, FileController],
