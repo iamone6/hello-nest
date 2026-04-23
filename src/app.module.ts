@@ -9,7 +9,6 @@ import { FileModule } from './common/file/file.module';
 import { FileController } from './file/file.controller';
 import { AuthModule } from './auth/auth.module';
 
-
 @Module({
   imports: [
     ConfigModule.forRoot({
